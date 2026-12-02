@@ -1,0 +1,1207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanguard Gaming Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+header {
+    background: #1a1a1a;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e50914;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #e50914;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #e50914;
+}
+
+.header-buttons button {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.header-buttons button:hover {
+    background: #b00610;
+}
+
+/* HERO SLIDER */
+
+.hero {
+    margin: 30px auto;
+    width: 90%;
+    min-height: 370px;
+    border-radius: 10px;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.25)),
+    url("https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_hero.jpg")
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 50px;
+    border: 1px solid #333;
+    position: relative;
+    overflow: hidden;
+    transition: background-image .5s ease;
+}
+
+.hero-content {
+    max-width: 480px;
+    animation: slideContent .5s ease;
+}
+
+.featured-label {
+    display: inline-block;
+    background: #e50914;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    border-radius: 3px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.hero p {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.hero-content button {
+    background: #e50914;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.hero-content button:hover {
+    background: #b00610;
+    transform: scale(1.05);
+}
+
+.slide-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(229,9,20,.85);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 4px;
+    z-index: 2;
+    transition: .3s;
+}
+
+.slide-arrow:hover {
+    background: #b00610;
+}
+
+.slide-arrow.prev {
+    left: 12px;
+}
+
+.slide-arrow.next {
+    right: 12px;
+}
+
+.slide-dots {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 9px;
+}
+
+.slide-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #777;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.slide-dot.active {
+    background: #e50914;
+    width: 25px;
+    border-radius: 10px;
+}
+
+@keyframes slideContent {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* MAIN LAYOUT */
+
+.main-container {
+    width: 90%;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 30px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 8px;
+    height: fit-content;
+    border: 1px solid #333;
+}
+
+.sidebar h3 {
+    color: #e50914;
+    margin-bottom: 20px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: #ccc;
+    border: none;
+    padding: 12px 5px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    color: #e50914;
+    padding-left: 12px;
+}
+
+/* STORE CONTENT */
+
+.store-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.store-heading h2 {
+    color: white;
+    font-size: 25px;
+}
+
+.search-box input {
+    padding: 12px;
+    width: 230px;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 5px;
+    color: white;
+    outline: none;
+    transition: .3s;
+}
+
+.search-box input:focus {
+    border-color: #e50914;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.categories button {
+    padding: 9px 17px;
+    background: #222;
+    color: #ccc;
+    border: 1px solid #444;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.categories button:hover,
+.categories button.active {
+    background: #e50914;
+    color: white;
+    border-color: #e50914;
+}
+
+/* GAME GRID */
+
+.games-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.game-card {
+    background: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-7px);
+    border-color: #e50914;
+    box-shadow: 0 8px 25px rgba(229,9,20,.2);
+}
+
+.game-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+}
+
+.game-info {
+    padding: 15px;
+}
+
+.game-info h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.game-info p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.game-tag {
+    display: inline-block;
+    color: white;
+    background: #e50914;
+    font-size: 10px;
+    padding: 5px 9px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.game-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.price {
+    color: white;
+    font-weight: bold;
+}
+
+.game-card button {
+    background: #e50914;
+    color: white;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.game-card button:hover {
+    background: #b00610;
+}
+
+/* CART */
+
+.cart-section {
+    display: none;
+    width: 90%;
+    max-width: 800px;
+    margin: 40px auto;
+    background: #1c1c1c;
+    padding: 25px;
+    border: 1px solid #e50914;
+    border-radius: 8px;
+}
+
+.cart-section h2 {
+    color: #e50914;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #444;
+    gap: 10px;
+}
+
+.cart-item button {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.cart-total {
+    margin-top: 20px;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.cart-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.cart-actions button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 4px;
+    background: #e50914;
+    color: white;
+    cursor: pointer;
+}
+
+.cart-actions button:hover {
+    background: #b00610;
+}
+
+.empty-message {
+    color: #aaa;
+    padding: 15px 0;
+}
+
+/* FOOTER */
+
+footer {
+    background: #1a1a1a;
+    border-top: 1px solid #333;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+    color: #999;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 900px) {
+    .games-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-container {
+        grid-template-columns: 180px 1fr;
+    }
+
+    nav {
+        gap: 12px;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+
+    .games-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 35px;
+        min-height: 350px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .store-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .cart-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .slide-arrow {
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo">VANGUARD</div>
+
+    <nav>
+        <a href="#">STORE</a>
+        <a href="#games">DISCOVER</a>
+        <a href="#games">COMMUNITY</a>
+        <a href="#footer">ABOUT</a>
+        <a href="#footer">SUPPORT</a>
+    </nav>
+
+    <div class="header-buttons">
+        <button onclick="showCart()">
+            Cart (<span id="count">0</span>)
+        </button>
+    </div>
+
+</header>
+
+
+<!-- FEATURED GAME SLIDER -->
+
+<section class="hero" id="hero">
+
+    <button class="slide-arrow prev" onclick="changeSlide(-1)">❮</button>
+
+    <div class="hero-content">
+
+        <span class="featured-label">FEATURED GAME</span>
+
+        <h1 id="slideTitle">Cyberpunk 2077</h1>
+
+        <p id="slideDescription">
+            Explore Night City in an unforgettable open-world adventure.
+        </p>
+
+        <button id="slideBuy" onclick="addToCart(1)">
+            BUY NOW
+        </button>
+
+    </div>
+
+    <button class="slide-arrow next" onclick="changeSlide(1)">❯</button>
+
+    <div class="slide-dots" id="slideDots"></div>
+
+</section>
+
+
+<!-- MAIN STORE -->
+
+<div class="main-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h3>YOUR STORE</h3>
+
+        <button class="active" onclick="filterGames('All',this)">
+            Featured Games
+        </button>
+
+        <button onclick="filterGames('New',this)">
+            New Releases
+        </button>
+
+        <button onclick="filterGames('Action',this)">
+            Action Games
+        </button>
+
+        <button onclick="filterGames('Racing',this)">
+            Racing Games
+        </button>
+
+        <button onclick="filterGames('Adventure',this)">
+            Adventure Games
+        </button>
+
+        <button onclick="filterGames('RPG',this)">
+            RPG Games
+        </button>
+
+    </aside>
+
+
+    <!-- GAME STORE -->
+
+    <main id="games">
+
+        <div class="store-heading">
+
+            <h2>DISCOVER GAMES</h2>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search games..."
+                    oninput="searchGames()"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORY FILTERS -->
+
+        <div class="categories">
+
+            <button class="active" onclick="filterGames('All',this)">
+                All
+            </button>
+
+            <button onclick="filterGames('Action',this)">
+                Action
+            </button>
+
+            <button onclick="filterGames('Racing',this)">
+                Racing
+            </button>
+
+            <button onclick="filterGames('Adventure',this)">
+                Adventure
+            </button>
+
+            <button onclick="filterGames('RPG',this)">
+                RPG
+            </button>
+
+        </div>
+
+
+        <!-- GAMES -->
+
+        <div class="games-container" id="gameList"></div>
+
+    </main>
+
+</div>
+
+
+<!-- SHOPPING CART -->
+
+<section class="cart-section" id="cartSection">
+
+    <h2>YOUR SHOPPING CART</h2>
+
+    <div id="cartItems"></div>
+
+    <p class="cart-total">
+        Total: ₹<span id="total">0</span>
+    </p>
+
+    <div class="cart-actions">
+
+        <button onclick="checkout()">Checkout</button>
+
+        <button onclick="hideCart()">Continue Shopping</button>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer id="footer">
+
+    <p>© 2026 Vanguard Gaming Store. All rights reserved.</p>
+
+    <p>Powered by Gaming. Built for Gamers.</p>
+
+</footer>
+
+
+<script>
+
+/* GAME DATA */
+
+let games = [
+
+    {
+        id: 1,
+        name: "Cyberpunk 2077",
+        price: 2999,
+        category: "RPG",
+        type: "New",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
+    },
+
+    {
+        id: 2,
+        name: "Forza Horizon 5",
+        price: 3999,
+        category: "Racing",
+        type: "New",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg"
+    },
+
+    {
+        id: 3,
+        name: "Red Dead Redemption 2",
+        price: 4499,
+        category: "Adventure",
+        type: "Popular",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
+    },
+
+    {
+        id: 4,
+        name: "God of War",
+        price: 3299,
+        category: "Action",
+        type: "Popular",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg"
+    },
+
+    {
+        id: 5,
+        name: "Elden Ring",
+        price: 3599,
+        category: "RPG",
+        type: "Popular",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"
+    },
+
+    {
+        id: 6,
+        name: "Resident Evil 4",
+        price: 2799,
+        category: "Action",
+        type: "New",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg"
+    },
+
+    {
+        id: 7,
+        name: "The Witcher 3",
+        price: 999,
+        category: "RPG",
+        type: "Popular",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg"
+    },
+
+    {
+        id: 8,
+        name: "Dying Light 2",
+        price: 1999,
+        category: "Action",
+        type: "New",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/534380/header.jpg"
+    },
+
+    {
+        id: 9,
+        name: "Forza Horizon 4",
+        price: 2499,
+        category: "Racing",
+        type: "Popular",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1293830/header.jpg"
+    }
+
+];
+
+
+/* CART STORAGE */
+
+let cart = JSON.parse(localStorage.getItem("vanguardCart") || "[]");
+
+cart = cart.filter((item, index, self) =>
+    self.findIndex(game => game.id === item.id) === index &&
+    games.some(game => game.id === item.id)
+);
+
+
+/* DISPLAY GAMES */
+
+function renderGames(list = games) {
+
+    let output = "";
+
+    for (let game of list) {
+
+        output += `
+
+            <div class="game-card">
+
+                <img src="${game.image}" alt="${game.name}">
+
+                <div class="game-info">
+
+                    <h3>${game.name}</h3>
+
+                    <span class="game-tag">
+                        ${game.type === "New" ? "NEW RELEASE" : "POPULAR"}
+                    </span>
+
+                    <p>${game.category} Game</p>
+
+                    <div class="game-bottom">
+
+                        <span class="price">₹${game.price}</span>
+
+                        <button onclick="addToCart(${game.id})">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+    document.getElementById("gameList").innerHTML =
+        output || "<p>No games found.</p>";
+
+}
+
+
+/* ADD TO CART */
+
+function addToCart(id) {
+
+    let item = cart.find(game => game.id === id);
+
+    if (item) {
+
+        alert("This game is already in your cart!");
+
+    } else {
+
+        cart.push({id: id});
+
+        saveCart();
+
+        alert("Game added successfully!");
+
+    }
+
+}
+
+
+/* SAVE CART */
+
+function saveCart() {
+
+    localStorage.setItem("vanguardCart", JSON.stringify(cart));
+
+    document.getElementById("count").textContent = cart.length;
+
+    renderCart();
+
+}
+
+
+/* DISPLAY CART */
+
+function renderCart() {
+
+    let output = "";
+
+    let total = 0;
+
+    for (let item of cart) {
+
+        let game = games.find(g => g.id === item.id);
+
+        if (game) {
+
+            output += `
+
+                <div class="cart-item">
+
+                    <span>${game.name} - ₹${game.price}</span>
+
+                    <button onclick="removeItem(${game.id})">
+                        Remove
+                    </button>
+
+                </div>
+
+            `;
+
+            total += game.price;
+
+        }
+
+    }
+
+    document.getElementById("cartItems").innerHTML =
+        output || '<p class="empty-message">Your cart is empty.</p>';
+
+    document.getElementById("total").textContent = total;
+
+}
+
+
+/* REMOVE ITEM */
+
+function removeItem(id) {
+
+    cart = cart.filter(item => item.id !== id);
+
+    saveCart();
+
+}
+
+
+/* SHOW CART */
+
+function showCart() {
+
+    document.getElementById("cartSection").style.display = "block";
+
+    document.getElementById("cartSection").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* HIDE CART */
+
+function hideCart() {
+
+    document.getElementById("cartSection").style.display = "none";
+
+}
+
+
+/* CHECKOUT */
+
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty!");
+
+        return;
+
+    }
+
+    let total = 0;
+
+    for (let item of cart) {
+
+        let game = games.find(g => g.id === item.id);
+
+        if (game) {
+
+            total += game.price;
+
+        }
+
+    }
+
+    let confirmOrder = confirm(
+        "Your total is ₹" + total + ". Confirm your order?"
+    );
+
+    if (confirmOrder) {
+
+        alert("Order placed successfully!");
+
+        cart = [];
+
+        saveCart();
+
+        hideCart();
+
+    }
+
+}
+
+
+/* CATEGORY FILTER */
+
+function filterGames(category, button) {
+
+    let filteredGames;
+
+    if (category === "All") {
+
+        filteredGames = games;
+
+    } else if (category === "New") {
+
+        filteredGames = games.filter(game =>
+            game.type === "New"
+        );
+
+    } else {
+
+        filteredGames = games.filter(game =>
+            game.category === category
+        );
+
+    }
+
+    renderGames(filteredGames);
+
+    document.querySelectorAll(".sidebar button, .categories button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+    document.getElementById("search").value = "";
+
+}
+
+
+/* SEARCH GAMES */
+
+function searchGames() {
+
+    let searchText = document.getElementById("search")
+        .value.toLowerCase();
+
+    let filteredGames = games.filter(game =>
+        game.name.toLowerCase().includes(searchText)
+    );
+
+    renderGames(filteredGames);
+
+}
+
+
+/* FEATURED GAME SLIDER */
+
+let heroSlides = [
+
+    {
+        id: 1,
+        name: "Cyberpunk 2077",
+        description: "Explore Night City in an unforgettable open-world adventure.",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_hero.jpg"
+    },
+
+    {
+        id: 3,
+        name: "Red Dead Redemption 2",
+        description: "Experience an epic adventure in the American Wild West.",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_hero.jpg"
+    },
+
+    {
+        id: 5,
+        name: "Elden Ring",
+        description: "Discover a mysterious world filled with legendary adventures.",
+        image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_hero.jpg"
+    }
+
+];
+
+let currentSlide = 0;
+
+
+/* SHOW SLIDE */
+
+function showSlide(index) {
+
+    currentSlide = (index + heroSlides.length) % heroSlides.length;
+
+    let slide = heroSlides[currentSlide];
+
+    let hero = document.getElementById("hero");
+
+    hero.style.backgroundImage = `
+        linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.25)),
+        url("${slide.image}")
+    `;
+
+    document.getElementById("slideTitle").textContent = slide.name;
+
+    document.getElementById("slideDescription").textContent =
+        slide.description;
+
+    document.getElementById("slideBuy").onclick = function() {
+        addToCart(slide.id);
+    };
+
+    let content = document.querySelector(".hero-content");
+
+    content.style.animation = "none";
+
+    void content.offsetWidth;
+
+    content.style.animation = "slideContent .5s ease";
+
+    let dots = "";
+
+    for (let i = 0; i < heroSlides.length; i++) {
+
+        dots += `
+            <button class="slide-dot ${i === currentSlide ? "active" : ""}"
+                onclick="showSlide(${i})">
+            </button>
+        `;
+
+    }
+
+    document.getElementById("slideDots").innerHTML = dots;
+
+}
+
+
+/* NEXT AND PREVIOUS SLIDES */
+
+function changeSlide(direction) {
+
+    showSlide(currentSlide + direction);
+
+}
+
+
+/* AUTOMATIC SLIDER */
+
+let sliderTimer;
+
+function startSlider() {
+
+    clearInterval(sliderTimer);
+
+    sliderTimer = setInterval(function() {
+
+        showSlide(currentSlide + 1);
+
+    }, 5000);
+
+}
+
+
+/* PAUSE SLIDER ON HOVER */
+
+document.getElementById("hero").addEventListener("mouseenter", function() {
+
+    clearInterval(sliderTimer);
+
+});
+
+document.getElementById("hero").addEventListener("mouseleave", function() {
+
+    startSlider();
+
+});
+
+
+/* INITIAL LOAD */
+
+renderGames();
+
+saveCart();
+
+showSlide(0);
+
+startSlider();
+
+</script>
+
+</body>
+</html>
